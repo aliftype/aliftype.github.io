@@ -1,8 +1,15 @@
 nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: end;
   grid-area: nav;
   gap: 50px;
+}
+
+@media (max-width: 700px) {
+  nav {
+    gap: 10px 20px;
+  }
 }
 
 nav a {

@@ -74,6 +74,10 @@ a {
   text-decoration: none;
 }
 
+main a {
+  overflow-wrap: anywhere;
+}
+
 img {
   max-width: 100%;
 }
@@ -153,7 +157,7 @@ footer {
   }
 
   body {
-    grid-template-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
     max-width: 700px;
     padding: 0 20px;
     grid-template-areas:
