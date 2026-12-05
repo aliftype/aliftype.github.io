@@ -40,7 +40,7 @@ def picture(src, alt=None, ext="svg"):
     attrs = f' alt="{alt}" title="{alt}"' if alt else ""
     return (
         f'<picture><source srcset="{src}_dark.{ext}"'
-        f' media="(prefers-color-scheme: dark)" />'
+        f' media="screen and (prefers-color-scheme: dark)" />'
         f'<img src="{src}.{ext}"{attrs} /></picture>'
     )
 

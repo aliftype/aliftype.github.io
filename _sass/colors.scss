@@ -29,3 +29,13 @@ body {
 :root[data-theme="light"] body * {
   font-palette: light;
 }
+
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+
+  body * {
+    font-palette: light !important;
+  }
+}

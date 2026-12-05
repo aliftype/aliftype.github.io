@@ -52,7 +52,7 @@
         if (!source.dataset.media) source.dataset.media = source.media;
         if (source.dataset.media.indexOf("prefers-color-scheme") < 0) return;
         source.media = theme === "auto" ? source.dataset.media
-                     : theme === "dark" ? "all" : "not all";
+                     : theme === "dark" ? "screen" : "not all";
       });
     }
     apply(chosen);
@@ -66,6 +66,9 @@
         });
       });
     });
+    // Select light images before the browser captures the printed page.
+    window.addEventListener("beforeprint", function () { apply("light"); });
+    window.addEventListener("afterprint", function () { apply(chosen); });
   })();
 </script>
 {% endmacro %}
