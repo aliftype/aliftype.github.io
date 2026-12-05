@@ -68,7 +68,7 @@ def sync(font, config, release, paths, changed, notes):
     with release_files(font, config, release) as files:
         if files is None:
             notes.append(f"{config['name']}: no archive in `{release}`, skipped")
-            return
+            return False
         for source in sorted(files.rglob("*")):
             if source.is_dir():
                 continue
@@ -79,6 +79,7 @@ def sync(font, config, release, paths, changed, notes):
                 continue
             shutil.copyfile(source, target)
             changed.append(target.relative_to(paths.root))
+    return True
 
 
 def main():
@@ -102,7 +103,8 @@ def main():
         if release is None:
             continue
         version = release.lstrip("v")
-        sync(font, entry, release, args, changed, notes)
+        if not sync(font, entry, release, args, changed, notes):
+            continue
         if version != str(entry["version"]):
             text = set_version(text, font, version)
             bumped.append(f"{entry['name']} {entry['version']} → {version}")
