@@ -5,3 +5,4 @@ libsass
 pelican[markdown]
 pelican-jinja2content
 PyYAML
+imagesize

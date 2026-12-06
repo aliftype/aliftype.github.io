@@ -3,10 +3,13 @@
 import json
 import os
 import unicodedata
+from urllib.parse import unquote, urlsplit
 
 import icu
+import imagesize
 import sass
 from markdown.extensions import Extension
+from markdown.treeprocessors import Treeprocessor
 from pelican import signals
 from pelican.contents import Article
 
@@ -27,11 +30,29 @@ def slugify(value, separator):
     return value.replace(" ", separator).replace("\t", separator)
 
 
+class ArtworkImages(Treeprocessor):
+    """Keep artwork sizing and loading hints out of the page text."""
+
+    def run(self, root):
+        base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for image in root.iter("img"):
+            url = urlsplit(image.get("src", ""))
+            path = unquote(url.path)
+            if url.scheme or url.netloc or not path.startswith("/assets/images/artwork/"):
+                continue
+            width, height = imagesize.get(os.path.join(base, path.lstrip("/")))
+            if width > 0 and height > 0:
+                image.attrib.setdefault("width", str(round(width)))
+                image.attrib.setdefault("height", str(round(height)))
+                image.attrib.setdefault("loading", "lazy")
+
+
 class AlifTypeExtension(Extension):
-    """Treat <picture> as a block level element, like kramdown does."""
+    """Apply the site's Markdown rendering conventions."""
 
     def extendMarkdown(self, md):
         md.block_level_elements.append("picture")
+        md.treeprocessors.register(ArtworkImages(md), "artwork_images", 5)
 
 
 def picture(src, alt=None, ext="svg"):
