@@ -3,6 +3,7 @@
 import json
 import os
 import unicodedata
+from html import escape
 from urllib.parse import unquote, urlsplit
 
 import icu
@@ -57,7 +58,8 @@ class AlifTypeExtension(Extension):
 
 def picture(src, alt=None, ext="svg"):
     """A light/dark aware <picture>, was the “picture” Jekyll include."""
-    src = "/" + src.lstrip("/")
+    src = escape("/" + src.lstrip("/"), quote=True)
+    ext = escape(ext, quote=True)
     attrs = f' alt="{alt}" title="{alt}"' if alt else ""
     return (
         f'<picture><source srcset="{src}_dark.{ext}"'
