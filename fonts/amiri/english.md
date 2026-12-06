@@ -14,7 +14,7 @@ Amiri is a revival of the beautiful typeface pioneered in the early 20<sup>th</s
 
 The uniqueness of this typeface comes from its superb balance between the beauty of Naskh calligraphy on the one hand and the constraints and requirements of elegant typography on the other. Also, it is one of the few metal typefaces that were used in typesetting the Quran, making it a good source for a digital typeface to be used in typesetting Quranic verses.
 
-Amiri project aims at the revival of the aesthetics and traditions of Arabic typesetting and adapting it to the era of digital typesetting in a publicly available form.
+The Amiri project aims at the revival of the aesthetics and traditions of Arabic typesetting and adapting it to the era of digital typesetting in a publicly available form.
 
 Amiri is a free, open-source project that everyone is encouraged to use and modify. See the [license](#license) for more details.
 
@@ -26,7 +26,7 @@ Amiri supports a large number of Arabic characters supported by Unicode, which i
 
 All contributions are highly appreciated; you can help by:
 
-- **Testing the font** and reporting any issues or suggesting improvement, especially if you are a native speaker of any language using Arabic script other than Arabic language.
+- **Testing the font** and reporting any issues or suggesting improvement, especially if you are a native speaker of any language using Arabic script other than the Arabic language.
 - **Improving glyph outlines** and adding more variants, especially if you have experience with Arabic calligraphy.
 - **Supporting the project**. If you like the font and use it, I don’t mind receiving an email telling me so.
 
@@ -45,7 +45,7 @@ Thanks to everyone who supported this project, especially:
 
 ## License
 
-Amiri font is distributed under [Open Font License](https://openfontlicense.org), which allows:
+The Amiri font is distributed under [Open Font License](https://openfontlicense.org), which allows:
 
 - The freedom to use the font in your book, your website, or wherever you want.
 - The freedom to modify the font to fit your needs as long as the modified version is kept under this license.

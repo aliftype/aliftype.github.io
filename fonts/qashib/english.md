@@ -34,7 +34,7 @@ The _ain_ in manuscript Kufic resembles the _hah_ in its isolated and initial fo
 ![Traditional and alternate forms of ain](/assets/images/qashib/qashib-03.svg "Traditional and alternate forms of ain")
 
 #### _Kaf_
-The _kaf_ in manuscript Kufic is written like _dal_ in its initial and medial positions (given that _dal_ never takes an initial or medial forms). In its isolated and final positions it differs from _dal_, but remains unfamiliar. In _Qashib_, _kaf_ takes a clearer, distinct form in all four positions, inspired by the _kaf_ of Qayrawani Kufic.
+The _kaf_ in manuscript Kufic is written like _dal_ in its initial and medial positions (given that _dal_ never takes an initial or medial form). In its isolated and final positions it differs from _dal_, but remains unfamiliar. In _Qashib_, _kaf_ takes a clearer, distinct form in all four positions, inspired by the _kaf_ of Qayrawani Kufic.
 
 ![Traditional and alternate forms of kaf](/assets/images/qashib/qashib-04.svg "Traditional and alternate forms of kaf")
 
@@ -54,13 +54,13 @@ The isolated and final _reh_ in manuscript Kufic can be confused with modern _da
 ![Traditional and alternate forms of reh](/assets/images/qashib/qashib-07.svg "Traditional and alternate forms of reh")
 
 ### Contextual alternates
-_Qashib_ contains contextual alternates that are enabled automatically, like raised tooth heights in sequences of three or more _beh_-like letters, or top attachemnent of letters to _hah_, or repositioning of dots to avoid clashes, or shape adjustments for certain letter sequences.
+_Qashib_ contains contextual alternates that are enabled automatically, like raised tooth heights in sequences of three or more _beh_-like letters, or top attachment of letters to _hah_, or repositioning of dots to avoid clashes, or shape adjustments for certain letter sequences.
 
 ### Stylistic sets
 It also includes a number of stylistic sets that can be enabled manually for richer designs:
 
 `ss01` — Dot-less Letter Forms
-: Losses the dots of dotted letters like ـbehـ, ـtehـ, etc.
+: Loses the dots of dotted letters like ـbehـ, ـtehـ, etc.
 
 `ss02` — Rectangular Dots
 : Replaces the default round dots with the small rectangular dots characteristic of early Kufic manuscripts.

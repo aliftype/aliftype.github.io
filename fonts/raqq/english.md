@@ -16,7 +16,7 @@ _Raqq_ is a free, open-source project, and anyone is welcome to use and modify i
 Kufic is one of the oldest forms of Arabic writing, and all early Qur’ans we have access to have been written in some form of it. Kufic has many characteristic features that _Raqq_ tries to capture.
 
 ### Spacing
-One of the very prominent characteristics of Kufic is the wide spacing between unconnected letters and the fact that the calligraphic syllable (any sequence of connected letters that in itself does not connect with proceeds that follow it) is the smallest unit and not the word and as such spacing between unconnected letter inside the word is the same as the spacing between words, and _Raqq_ replicates this. For example, in the _basmala_ here, the space between the _meem_ of the first word and the _alef_ of the second is the same between the _alef_ and _lam_ of the second word, despite the first being the spacing between two words and the second is the spacing inside a word:
+One of the very prominent characteristics of Kufic is the wide spacing between unconnected letters and the fact that the calligraphic syllable (any sequence of connected letters that in itself does not connect with proceeds that follow it) is the smallest unit and not the word and as such spacing between unconnected letters inside the word is the same as the spacing between words, and _Raqq_ replicates this. For example, in the _basmala_ here, the space between the _meem_ of the first word and the _alef_ of the second is the same as that between the _alef_ and _lam_ of the second word, despite the first being the spacing between two words and the second being the spacing inside a word:
 
 {{ picture('/assets/images/raqq/spacing-0') }}
 
@@ -24,7 +24,7 @@ In _Raqq_, the spacing can be decreased using the custom font variation axis Spa
 
 {{ picture('/assets/images/raqq/spacing-1') }}
 
-Similarly, line breaks frequently happen inside the word as long as calligraphic syllables are not broken (in other words, lines can be broken inside a word after _alef_, _dal_, _thal_, _reh_, and _zain_, as they don’t connect to the left, and not after any other letter). Unfortunately, line break opportunities are outside of font control, so if such line braking is desired, the text should be spelled with spaces between the syllables, for example:
+Similarly, line breaks frequently happen inside the word as long as calligraphic syllables are not broken (in other words, lines can be broken inside a word after _alef_, _dal_, _thal_, _reh_, and _zain_, as they don’t connect to the left, and not after any other letter). Unfortunately, line break opportunities are outside of font control, so if such line breaking is desired, the text should be spelled with spaces between the syllables, for example:
 > قُل هوَ ا للهُ أ حد۝١ا للهُ ا لصمد۝٢لَم يلد وَ لم يُو لد۝٣وَ لَم يكن لهُ كفو اً أحد۝٤
 
 {{ picture('/assets/images/raqq/spacing-2') }}
@@ -49,10 +49,10 @@ The rest of the letters do not elongate but can be elongated by inserting _tatwe
 {{ picture('/assets/images/raqq/mashq-3') }}
 
 ### Diacritical Dots
-Kufi Qur’an are often written with or without [diacritical dots] or I‘jam. _Raqq_ supports both. By default the letters are dotted:
+Kufi Qur’ans are often written with or without [diacritical dots] or I‘jam. _Raqq_ supports both. By default the letters are dotted:
 {{ picture('/assets/images/raqq/dots-4') }}
 
-Using Stylistic Set 1 (`ss01`) feature, the dots can be turned off:
+Using the Stylistic Set 1 (`ss01`) feature, the dots can be turned off:
 {{ picture('/assets/images/raqq/dots-5') }}
 
 ### Vowel Dots
@@ -73,12 +73,12 @@ However, _alef_ gets it on the right:
 
 {{ picture('/assets/images/raqq/dots-2') }}
 
-Similarly, _kasra_ below letters with descenders go to their lower right:
+Similarly, _kasra_ below letters with descenders goes to their lower right:
 > لِ ںِ ىِ لٍ ںٍ ىٍ
 
 {{ picture('/assets/images/raqq/dots-3') }}
 
-### _Hmaza_
+### _Hamza_
 Early Arabic writing didn’t write the _hamza_ (glottal stop) explicitly, so in Kufic, the same system of vowel dots was also used for the _hamza_, and it was written as a red or yellow dot. In _Raqq_, hamza is always a red dot, and its position depends on its vowel:
 > أ إ آ ؤ
 
@@ -93,9 +93,9 @@ So the _hamza_ and vowels of the _alef_ get above the right side but below the l
 {{ picture('/assets/images/raqq/lam-alef-0') }}
 
 ### _Ayah_ Symbol
-Colors are used in _ayah_ symbol as well, and there are different symbols for every fifth and tenth _ayah_.
+Colors are used in the _ayah_ symbol as well, and there are different symbols for every fifth and tenth _ayah_.
 
-There are many variants of the _ayah_ symbol in Kufic Qur’ans, from as simple as three dots or lines in the same text color to elaborate multi-color variants. _Raqq_ uses for regular _ayah_ a three yellow dots in a triangular formation with three smaller red dots in between, and it is used when it is not a fifth or tenth _ayah_:
+There are many variants of the _ayah_ symbol in Kufic Qur’ans, from as simple as three dots or lines in the same text color to elaborate multi-color variants. _Raqq_ uses for a regular _ayah_ three yellow dots in a triangular formation with three smaller red dots in between, and it is used when it is not a fifth or tenth _ayah_:
 > ۝١
 
 {{ picture('/assets/images/raqq/ayah-0') }}
@@ -128,7 +128,7 @@ One of the stylistic features of _Kufic_ is that when two ascenders come nearby,
 {{ picture('/assets/images/raqq/contextual-1') }}
 
 ### _Hah_
-In Kufic, letters preceding _hah_ attach to it from the top, not at baseline, raising them and the letters they connect to above the baseline, and at the same time, ascenders don’t exceed the height of the _alef_, so they get shorter as they raise higher and higher. Both happens automatically in _Raqq_:
+In Kufic, letters preceding _hah_ attach to it from the top, not at baseline, raising them and the letters they connect to above the baseline, and at the same time, ascenders don’t exceed the height of the _alef_, so they get shorter as they rise higher and higher. Both happen automatically in _Raqq_:
 > الحج ؞ المتلجلج ؞ يضحكون
 
 {{ picture('/assets/images/raqq/cursive-0') }}
@@ -166,17 +166,17 @@ Sometimes, _meem_ in Kufic connects to specific letters by merely touching them 
 ### Letter Relations
 Kufic gives a great deal of attention to the relationship between black and white. Spacing between unconnected letters is evenly distributed in the line and the page in general, and so is the spacing between connected letters. But unlike the very wide spacing between unconnected letters, connected letters are very tightly spaced, and any space is filled except for a minimum hair space that is usually to the space between the two horizontal strokes of the _dal_ and the _sad_.
 
-See how the space between the _feh_ and next letters is meticulously filled:
+See how the space between the _feh_ and the next letters is meticulously filled:
 {{ picture('/assets/images/raqq/contextual-2') }}
 
-Similarly, between _hah_ and next letters:
+Similarly, between _hah_ and the next letters:
 {{ picture('/assets/images/raqq/contextual-3') }}
 
 And so on for the rest of the letters:
 {{ picture('/assets/images/raqq/contextual-4') }}
 
 ## Feedback
-We are happy to see _Raqq_ put to use. We welcome any questions, comments, or suggestions about the typeface or ways to improve it, either by mail on the GitHub project.
+We are happy to see _Raqq_ put to use. We welcome any questions, comments, or suggestions about the typeface or ways to improve it, either by mail or on the GitHub project.
 
 {{ picture('/assets/images/raqq/ayah-0') }}
 

@@ -9,7 +9,7 @@ _Qahiri_ is a [Kufic][1] typeface based on the modernized and regularized old ma
 
 Following the convention of naming Kufic styles after the cities they appeared in, _Qahiri_ (قاهري) is named after the city of Cairo, Egypt (القاهرة).
 
-_Qahiri_ is a free and open-source project, anyone is welcome to use and modify it under the terms of the [version 1.1 of SIL Open Font License][5].
+_Qahiri_ is a free and open-source project. Anyone is welcome to use and modify it under the terms of the [version 1.1 of SIL Open Font License][5].
 
 ## The app
 The font provides many alternate shapes for many of its glyphs, which should be usable in any OpenType-savvy application. But since many apps have poor OpenType support or bad UI or don’t allow controlling features for single glyphs, _Qahiri_ comes with a web application that provides easy access to glyph alternates.
@@ -31,7 +31,7 @@ The ![rounded dots](/assets/images/app/round-dots.svg){:.button} button, on the 
 The app allows exporting SVG files that can be further modified in any vector graphics application. Pressing *Export*{:.button} button will download the SVG. The SVG contains also the current text with the selected alternates, and can be loaded any time in the app again using the *Open*{:.button} button. Pressing the *Clear*{:.button} button will delete all the text.
 
 ## Font features
-The font tries to remain faithful to the rules laid out by _Mohammad Abdul Qadir_, and one aspect of that is spacing. The space between letters, connected or not, as well as between words, is always about half the thickness of vertical stems. There is a distinction between inter-word and inter-letter spacing. Inserting more than one space character will increase the inter-word spacing.
+The font tries to remain faithful to the rules laid out by _Mohammad Abdul Qadir_, and one aspect of that is spacing. The space between letters, connected or not, as well as between words, is always about half the thickness of vertical stems. There is no distinction between inter-word and inter-letter spacing. Inserting more than one space character will increase the inter-word spacing.
 
 {{ picture('/assets/images/qahiri/screenshot-spacing', 'Screenshot showing spacing', 'png') }}
 

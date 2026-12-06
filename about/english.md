@@ -5,7 +5,7 @@ lang: en-US
 direction: ltr
 ---
 
-_Alif Type_ the online home for my, _Khaled Hosny_, typefaces. It is a virtual type foundry, in the sense that there no physical place, a company, or employees, it is just me doing things I love mostly in my spare time. My typefaces are all free, and open source.
+_Alif Type_ is the online home for my, _Khaled Hosny_, typefaces. It is a virtual type foundry, in the sense that there is no physical place, company, or employees. It is just me doing things I love mostly in my spare time. My typefaces are all free, and open source.
 
 I specialize in making typefaces for the Arabic writing system, as well as typefaces for typesetting math.
 
