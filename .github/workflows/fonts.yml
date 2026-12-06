@@ -24,8 +24,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-fonts.txt
       - run: sudo apt-get install --yes libicu-dev pkg-config
-      - run: pip install -r requirements.txt uharfbuzz playwright
+      - run: pip install -r requirements-fonts.txt
       - run: playwright install --with-deps chromium
       - run: sudo apt-get install --yes woff2
 

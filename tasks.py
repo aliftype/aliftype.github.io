@@ -94,16 +94,19 @@ def livereload(c):
     """Automatically reload browser tab upon file modification."""
     from livereload import Server
 
-    def cached_build():
-        cmd = "-s {settings_base} -e CACHE_CONTENT=true LOAD_CONTENT_CACHE=true"
+    def rebuild_site():
+        # Reload settings and render content again when shared data or
+        # Markdown settings change, even if the source page is unchanged.
+        cmd = "-s {settings_base} -e CACHE_CONTENT=false LOAD_CONTENT_CACHE=false"
         pelican_run(cmd.format(**CONFIG))
 
-    cached_build()
+    rebuild_site()
     server = Server()
     path = SETTINGS["PATH"]
     theme_path = SETTINGS["THEME"]
     watched_globs = [
         CONFIG["settings_base"],
+        f"{path}/_data/*.yml",
         f"{theme_path}/templates/**/*",
         f"{path}/**/*.md",
         f"{path}/_sass/**/*.scss",
@@ -111,7 +114,7 @@ def livereload(c):
     ]
 
     for glob in watched_globs:
-        server.watch(glob, cached_build)
+        server.watch(glob, rebuild_site)
 
     if OPEN_BROWSER_ON_SERVE:
         # Open site in default browser
