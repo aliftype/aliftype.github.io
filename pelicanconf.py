@@ -46,7 +46,7 @@ CACHE_PATH = "cache"
 THEME = "theme"
 
 ARTICLE_PATHS = ["blog"]
-PAGE_PATHS = ["index.md", "english.md", "about", "artwork", "fonts"]
+PAGE_PATHS = ["index.md", "english.md", "about", "apps", "artwork", "fonts"]
 STATIC_PATHS = [
     "CNAME",
     "app",

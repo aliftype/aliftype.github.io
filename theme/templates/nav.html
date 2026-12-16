@@ -1,7 +1,7 @@
 <nav>
-    {% for entry in ["fonts", "blog", "artwork", "about"] %}
+    {% for entry in ["fonts", "apps", "blog", "artwork", "about"] %}
         {% set url = "/" if entry == "fonts" else "/" + entry + "/" %}
-        {% set class = " fonts" if entry == "fonts" else "" %}
+        {% set class = " apps" if entry == "apps" else "" %}
         {% set here = page.dir == url if url == "/" else (page.dir or "").startswith(url) %}
         {% set class = class + " current" if here else class %}
         <span class="{{ class }}">

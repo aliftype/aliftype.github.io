@@ -22,6 +22,7 @@ en-US:
   byline: "By {author} on {date}"
   blog-empty: Nothing here yet.
   fonts: Fonts
+  apps: Apps
   about: About
   amiri:
     name: Amiri
@@ -92,6 +93,7 @@ ar:
   byline: "كتبه {author} في {date}"
   blog-empty: لا شيء هنا حاليا.
   fonts: الخطوط
+  apps: التطبيقات
   about: من أنا
   amiri:
     name: أميري
