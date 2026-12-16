@@ -26,6 +26,14 @@ jobs:
       - run: sudo apt-get install --yes libicu-dev pkg-config
       - run: pip install -r requirements.txt
       - run: pelican --settings publishconf.py --fatal errors
+      - name: Include Astrolabe Maker
+        run: |
+          repo=https://github.com/aliftype/astrolabe-maker.git
+          # The first tagged build creates the dist branch.
+          dist=$(git ls-remote "$repo" refs/heads/dist)
+          if [ -n "$dist" ]; then
+            git clone --depth=1 --branch dist "$repo" output/apps/astrolabe-maker
+          fi
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
