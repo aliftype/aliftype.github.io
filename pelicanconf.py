@@ -29,6 +29,7 @@ LOCALES = {"ar": "ar@numbers=arab", "en-US": "en_GB"}
 
 FONTS = _data("config.yml")
 MESSAGES = _data("messages.yml")
+OG_LOCALES = {"ar": "ar_EG", "en-US": "en_US"}
 
 # What jekyll-github-metadata used to provide.
 GITHUB_HOSTNAME = "github.com"

@@ -2,8 +2,11 @@
 
 import json
 import os
+import shutil
 import unicodedata
 from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import icu
@@ -157,6 +160,71 @@ def write_redirects(generator, writer):
             )
 
 
+class AppHead(HTMLParser):
+    """Insert tags without reformatting the app's HTML."""
+
+    def __init__(self, page):
+        super().__init__()
+        self.title = ""
+        self.description = ""
+        self.in_title = False
+        self.end = None
+        self.page = page
+        self.html = page.read_bytes().decode("utf-8")
+        self.feed(self.html)
+        self.close()
+        if not self.end:
+            raise ValueError(f"Missing </head> in {page}")
+        if not self.title.strip():
+            raise ValueError(f"Missing page title in {page}")
+
+    def handle_starttag(self, tag, attrs):
+        if self.end:
+            return
+        if tag == "title":
+            self.in_title = True
+        elif tag == "meta":
+            attrs = dict(attrs)
+            if attrs.get("name") == "description":
+                self.description = attrs.get("content", "")
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        elif tag == "head" and not self.end:
+            self.end = self.getpos()
+
+    def insert(self, tags):
+        line, column = self.end
+        lines = self.html.split("\n")
+        closing = lines[line - 1]
+        lines[line - 1] = closing[:column] + tags + closing[column:]
+        self.page.write_bytes("\n".join(lines).encode("utf-8"))
+
+
+def include_apps(generator):
+    """Copy published apps and list their pages in the sitemap."""
+    generator.context["app_urls"] = []
+    template = generator.get_template("app-head")
+    builds = Path(generator.settings["CACHE_PATH"]) / "apps"
+    for source in sorted(builds.glob("*/")):
+        target = Path(generator.output_path) / "apps" / source.name
+        shutil.copytree(source, target, ignore=shutil.ignore_patterns(".git"))
+        for lang, messages in generator.settings["MESSAGES"].items():
+            suffix = messages["suffix"]
+            url = f"apps/{source.name}/{suffix}"
+            head = AppHead(target / f"{suffix or 'index'}.html")
+            tags = template.render(
+                generator.context, app=source.name, lang=lang, url=url, head=head
+            )
+            head.insert(tags)
+            generator.context["app_urls"].append(url)
+
+
 def compile_sass(pelican):
     """Compile the stylesheets, was jekyll-sass-converter."""
     settings = pelican.settings
@@ -189,4 +257,5 @@ def register():
     signals.article_generator_context.connect(article_metadata)
     signals.article_generator_finalized.connect(collect_posts)
     signals.page_writer_finalized.connect(write_redirects)
+    signals.page_generator_finalized.connect(include_apps)
     signals.finalized.connect(compile_sass)

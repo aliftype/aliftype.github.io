@@ -1,3 +1,16 @@
+{% macro metadata(url, site_name=None, og_image=None) %}
+<meta     name="author" content="{{ AUTHOR|e }}" />
+<meta     name="fediverse:creator" content="{{ FEDIVERSE_CREATOR|e }}" />
+<meta property="og:type" content="website">
+<link      rel="canonical" href="{{ SITEURL|e }}/{{ url|e }}">
+<meta property="og:url" content="{{ SITEURL|e }}/{{ url|e }}">
+{% if site_name %}
+<meta property="og:site_name" content="{{ site_name|e }}">
+{% endif %}
+{% if og_image %}
+<meta property="og:image" content="{{ SITEURL|e }}{{ og_image|e }}">
+{% endif %}
+{% endmacro %}
 {% macro head(lang, url, css, favicon, title, subtitle, description=None, site_name=None, og_image=None, manifest=None) %}
 {% include 'analytics.html' %}
 <meta charset="UTF-8">
@@ -5,22 +18,12 @@
 <link rel="shortcut icon" href="{{ favicon|e }}">
 
 <title>{{ title|e }} | {{ subtitle|e }}</title>
-<meta     name="author" content="{{ AUTHOR|e }}" />
-<meta     name="fediverse:creator" content="{{ FEDIVERSE_CREATOR|e }}" />
+{{ metadata(url, site_name, og_image) -}}
 <meta property="og:locale" content="{{ lang|e }}">
-<meta property="og:type" content="website">
-<link      rel="canonical" href="{{ SITEURL|e }}/{{ url|e }}">
-<meta property="og:url" content="{{ SITEURL|e }}/{{ url|e }}">
 {% if description %}
 {% set description = description|striptags|trim %}
 <meta        name="description" content="{{ description|e }}">
 <meta property="og:description" content="{{ description|e }}">
-{% endif %}
-{% if site_name %}
-<meta property="og:site_name" content="{{ site_name|e }}">
-{% endif %}
-{% if og_image %}
-<meta property="og:image" content="{{ SITEURL|e }}{{ og_image|e }}">
 {% endif %}
 {% if manifest %}
 <link rel="apple-touch-icon" href="/assets/images/logo.png">

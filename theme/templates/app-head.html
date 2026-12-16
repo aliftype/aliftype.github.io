@@ -1,0 +1,11 @@
+{% import 'head.html' as _head with context %}
+{% include 'analytics.html' %}
+{{ _head.metadata(url, SITENAME, "/assets/images/" ~ app ~ "/card.png") -}}
+<meta property="og:title" content="{{ head.title|e }}">
+{% if head.description %}
+<meta property="og:description" content="{{ head.description|e }}">
+{% endif %}
+<meta property="og:locale" content="{{ OG_LOCALES[lang]|e }}">
+{% for code, messages in MESSAGES.items() %}
+<link rel="alternate" hreflang="{{ code|e }}" href="{{ SITEURL|e }}/apps/{{ app|e }}/{{ messages.suffix|e }}">
+{% endfor %}
