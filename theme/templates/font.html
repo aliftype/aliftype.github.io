@@ -50,6 +50,9 @@
       {% if config.app and page.project != "raqq" %}
       <p class="downloads"><a href="{{ page.dir }}app/{{ messages.suffix }}">{{ messages.try }}</a></p>
       {% endif %}
+      {% if page.project == "astrolabe" %}
+      <p class="downloads"><a href="/apps/astrolabe-maker/{{ messages.suffix }}">{{ messages.astrolabe.maker }}</a></p>
+      {% endif %}
       <p>{{ messages['github-long'] }} <br/><a href="{{ GITHUB_OWNER_URL }}/{{ page.project }}"><code>{{ GITHUB_HOSTNAME }}/{{ GITHUB_OWNER }}/{{ page.project }}</code></a></p>
     </footer>
   </body>

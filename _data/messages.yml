@@ -49,6 +49,7 @@ en-US:
       Mohammad Abdul Qadir.
   astrolabe:
     name: Astrolabe
+    maker: Make your own Astrolabe
     description: >
       Astrolabe is a Kufic typeface inspired by Arabic inscription on old
       scientific instruments like Astrolabes and Quadrants.
@@ -117,6 +118,7 @@ ar:
       الكوفي الفاطمي كما وضعها الأستاذ محمد عبد القادر.
   astrolabe:
     name: أسطرلاب
+    maker: اصنع أسطرلابك
     description: >
       «أسطرلاب» هو خط كوفي مستوحى من خطوط الآلات الفلكية القديمة مثل
       الأسطرلابات والأرباع.
