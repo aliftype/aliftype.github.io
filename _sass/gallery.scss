@@ -31,6 +31,31 @@
   }
 }
 
+.poet {
+  text-align: end;
+}
+
+.poem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2em;
+  max-width: 26em;
+  margin: .5em auto;
+  text-align-last: justify;
+
+  p {
+    width: 12em;
+    margin: 0;
+  }
+
+  // On narrow screens the second half of each verse sits to the left.
+  p:nth-child(even) {
+    margin-inline-start: auto;
+    margin-block-end: .5em;
+  }
+}
+
 body:has(#viewer[open]) {
   overflow: hidden;
 }
@@ -134,7 +159,7 @@ body:has(#viewer[open]) {
     padding-inline: 1em;
   }
 
-  p {
+  #description > p {
     margin-block: .5em;
   }
 

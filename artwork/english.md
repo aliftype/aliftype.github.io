@@ -31,3 +31,20 @@ For _ayah_ marks, ornamental gold dots are used, with every five _ayahs_ marked 
 ![End of Surat al-Nas](/assets/images/artwork/sura-112-113-114-p4.jpg)
 
 Vowel marks are shown as red, rounded dots, while diacritical dots are rectangular in the same color as the letters.
+
+## They blame me for loving Layla ([Qashib font](/fonts/qashib/english))
+
+![They blame me for loving Layla](/assets/images/artwork/qashib-1.png)
+
+<blockquote class="poem" lang="ar" dir="rtl" markdown="1">
+يلومونني في حب ليلى وإنني
+
+لأُكْرِمُها عن عُرضَةِ اللَّوْمِ والعَذْلِ
+
+وقالوا: هواها خابل لك فاسلها
+
+ومن لومِهم، لا مِن هَواي لها، خَبلِى
+</blockquote>
+
+— Usama ibn Munqidh
+{:.poet}
