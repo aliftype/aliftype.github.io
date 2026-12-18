@@ -93,6 +93,16 @@ def preview(c):
 def livereload(c):
     """Automatically reload browser tab upon file modification."""
     from livereload import Server
+    from livereload.handlers import StaticFileHandler
+
+    class PageHandler(StaticFileHandler):
+        @classmethod
+        def get_absolute_path(cls, root, path):
+            # Resolve extensionless page links as Pelican's serve command does.
+            filename = super().get_absolute_path(root, path)
+            if not os.path.splitext(path)[1] and not os.path.exists(filename):
+                return super().get_absolute_path(root, path + ".html")
+            return filename
 
     def rebuild_site():
         # Reload settings and render content again when shared data or
@@ -102,6 +112,7 @@ def livereload(c):
 
     rebuild_site()
     server = Server()
+    server.SFH = PageHandler
     path = SETTINGS["PATH"]
     theme_path = SETTINGS["THEME"]
     watched_globs = [
