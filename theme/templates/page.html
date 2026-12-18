@@ -33,6 +33,9 @@
     <main>
       {{ page.content }}
     </main>
+    {% if page.dir == "/artwork/" %}
+      {% include 'gallery.html' %}
+    {% endif %}
     <footer>
       {% include 'contact.html' %}
     </footer>

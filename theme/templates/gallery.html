@@ -1,0 +1,102 @@
+<dialog id="viewer" aria-labelledby="caption">
+  <button type="button" aria-label="{{ messages.close }}" autofocus>×</button>
+  <div class="slides">
+    <button type="button" aria-label="{{ messages.previous }}">❮</button>
+    <a><img alt=""></a>
+    <button type="button" aria-label="{{ messages.next }}">❯</button>
+  </div>
+  <div class="notes" aria-live="polite" tabindex="0">
+    <h2 id="caption"></h2>
+    <div id="description"></div>
+  </div>
+</dialog>
+<script>
+  (() => {
+    const viewer = document.querySelector("#viewer");
+    if (!viewer.showModal) return;
+
+    const [close, previous, next] = viewer.querySelectorAll("button");
+    const original = viewer.querySelector("a");
+    const expanded = original.querySelector("img");
+    const notesPanel = viewer.querySelector(".notes");
+    const caption = viewer.querySelector("#caption");
+    const description = viewer.querySelector("#description");
+    const rtl = document.dir === "rtl";
+    const gallery = document.createElement("div");
+    gallery.className = "gallery";
+    const items = [];
+    let index;
+    let openedFromGallery;
+
+    for (const heading of document.querySelectorAll("main > h2[id]")) {
+      const block = heading.nextElementSibling;
+      const image = block?.querySelector(":scope > img:only-child");
+      if (!image) continue;
+
+      if (!items.length) heading.before(gallery);
+      const section = document.createElement("section");
+      const link = document.createElement("a");
+      const notes = document.createElement("div");
+      link.href = "#" + heading.id;
+      image.title = image.alt;
+      link.append(image);
+      while (block.nextElementSibling && !block.nextElementSibling.matches("h2")) {
+        notes.append(block.nextElementSibling);
+      }
+      block.remove();
+      section.append(heading, link, notes);
+      gallery.append(section);
+      items.push({heading, image, notes, link});
+    }
+
+    function showFromURL(event) {
+      const i = items.findIndex(item => item.link.hash === location.hash);
+      if (i === -1) {
+        viewer.close();
+        return;
+      }
+      index = i;
+      const {heading, image, notes} = items[i];
+      original.href = expanded.src = image.src;
+      expanded.alt = expanded.title = image.alt;
+      caption.replaceChildren(...heading.cloneNode(true).childNodes);
+      description.replaceChildren(...notes.cloneNode(true).childNodes);
+      notesPanel.scrollTop = 0;
+      viewer.scrollTop = 0;
+      previous.disabled = i === 0;
+      next.disabled = i === items.length - 1;
+      if (!viewer.open) {
+        openedFromGallery = event && !new URL(event.oldURL).hash;
+        viewer.showModal();
+      } else if (!viewer.contains(document.activeElement) || document.activeElement.disabled) {
+        close.focus();
+      }
+    }
+
+    function move(step) {
+      const item = items[index + step];
+      if (!item) return;
+      // Following the fragment would move focus out of the dialog in Firefox.
+      history.replaceState(null, "", item.link.href);
+      showFromURL();
+    }
+
+    window.addEventListener("hashchange", showFromURL);
+    document.addEventListener("DOMContentLoaded", () => showFromURL());
+    viewer.onclose = () => {
+      if (viewer.open || location.hash !== items[index].link.hash) return;
+      if (openedFromGallery) history.back();
+      else history.replaceState(null, "", location.pathname + location.search);
+    };
+    close.onclick = () => viewer.close();
+    previous.onclick = () => move(-1);
+    next.onclick = () => move(1);
+    viewer.onclick = event => {
+      if (event.target === viewer) viewer.close();
+    };
+    viewer.onkeydown = event => {
+      if (event.key === "ArrowRight") move(rtl ? -1 : 1);
+      if (event.key === "ArrowLeft") move(rtl ? 1 : -1);
+    };
+  })();
+</script>

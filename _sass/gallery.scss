@@ -1,0 +1,148 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1em;
+  margin-block: 1.5em;
+
+  @media screen {
+    section > :not(a) { display: none; }
+  }
+
+  section > a {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    img { transition: transform .2s; }
+    section > a:hover img { transform: scale(1.06); }
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5em;
+  }
+}
+
+body:has(#viewer[open]) {
+  overflow: hidden;
+}
+
+#viewer {
+  background: transparent;
+  color: white;
+  border: 0;
+  padding: 0;
+  margin: 2dvh auto;
+  width: 96vw;
+  max-height: 96dvh;
+  text-align: center;
+
+  &, .notes {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  // On short screens let the whole viewer scroll so the notes remain readable.
+  @media screen and (min-height: 520px) {
+    &[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slides { flex: none; }
+    .notes { overflow-y: auto; }
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, .93);
+  }
+
+  button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font: 28px/1 sans-serif;
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  button:disabled {
+    opacity: .35;
+    cursor: default;
+  }
+
+  > button {
+    display: block;
+    margin-inline-start: auto;
+  }
+
+  .slides {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    margin-bottom: .75em;
+  }
+
+  .slides button {
+    direction: ltr;
+    font-size: 35px;
+    font-weight: bold;
+  }
+
+  &:dir(rtl) .slides button { transform: scaleX(-1); }
+
+  @media (max-width: 600px) {
+    .slides button { font-size: 20px; }
+
+    .slides {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .slides a {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+  }
+
+  img {
+    display: block;
+    margin: auto;
+    max-height: 65vh;
+    max-height: 65dvh;
+    cursor: zoom-in;
+  }
+
+  #caption {
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  #description {
+    max-width: 700px;
+    margin: auto;
+    padding-inline: 1em;
+  }
+
+  p {
+    margin-block: .5em;
+  }
+
+  a { color: #9cd6ff; }
+}
+
+@media print {
+  #viewer[open] { display: none; }
+  .gallery { display: block; }
+  .gallery img { aspect-ratio: auto; }
+}
