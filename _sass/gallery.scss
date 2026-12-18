@@ -1,8 +1,14 @@
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-block: 1.5em;
+
+  // Share each row in proportion to the images' widths at equal height.
+  section {
+    flex: var(--ratio) 1 calc(var(--ratio) * 23%);
+    min-width: 0;
+  }
 
   @media screen {
     section > :not(a) { display: none; }
@@ -16,8 +22,6 @@
   img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -26,8 +30,8 @@
   }
 
   @media (max-width: 600px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .5em;
+    gap: 4px;
+    section { flex-basis: 100%; }
   }
 }
 
@@ -169,5 +173,4 @@ body:has(#viewer[open]) {
 @media print {
   #viewer[open] { display: none; }
   .gallery { display: block; }
-  .gallery img { aspect-ratio: auto; }
 }

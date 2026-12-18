@@ -35,6 +35,9 @@
 
       if (!items.length) heading.before(gallery);
       const section = document.createElement("section");
+      const width = image.getAttribute("width");
+      const height = image.getAttribute("height");
+      section.style.setProperty("--ratio", width > 0 && height > 0 ? width / height : 1);
       const link = document.createElement("a");
       const notes = document.createElement("div");
       link.href = "#" + heading.id;
