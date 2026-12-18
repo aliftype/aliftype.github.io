@@ -48,3 +48,47 @@ redirect_from: /raqq/artwork
 
 — أسامة بن منقذ
 {:.poet}
+
+## لا تصالح ([خط كوفي رنا](/fonts/rana-kufi/))
+
+![لا تصالح](/assets/images/artwork/rana-kufi-1.png)
+
+لا تصالح!<br>
+..ولو منحوك الذهب<br>
+أترى حين أفقأ عينيك<br>
+ثم أثبت جوهرتين مكانهما..<br>
+هل ترى..؟
+
+– أمل دنقل
+{:.poet}
+
+## رمضان كريم ([خط قاهري](/fonts/qahiri/))
+
+![رمضان كريم](/assets/images/artwork/qahiri-1.png)
+
+رمضان كريم ١٤٤١ه‍
+
+## هذا الوقت سيمضي ([خط رنا كوفي](/fonts/rana-kufi/))
+
+![هذا الوقت سيمضي](/assets/images/artwork/rana-kufi-2.png)
+
+## ولد الهدى ([خط رَقّ](/fonts/raqq/))
+
+![ولد الهدى فالكائنات ضياء](/assets/images/artwork/raqq-1.png)
+
+<blockquote class="poem" markdown="1">
+ولد الهدى فالكائنات ضياء
+
+وفم الزمان تبسم وثناء
+</blockquote>
+
+— أحمد شوقي
+{:.poet}
+
+## عيد سعيد ([خط كوفي رنا](/fonts/rana-kufi/) و[خط قاهري](/fonts/qahiri/))
+
+![عيد سعيد](/assets/images/artwork/rana-kufi-qahiri-1.png)
+
+عيد سعيد
+
+عيد الفطر سنة إحدى وأربعين وأربع مائة وألف

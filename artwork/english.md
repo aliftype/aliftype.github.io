@@ -48,3 +48,47 @@ Vowel marks are shown as red, rounded dots, while diacritical dots are rectangul
 
 — Usama ibn Munqidh
 {:.poet}
+
+## Do not reconcile ([Rana Kufi font](/fonts/rana-kufi/english))
+
+![Do not reconcile](/assets/images/artwork/rana-kufi-1.png)
+
+even if they give you gold<br>
+I wonder<br>
+if I were to gouge out your eyes<br>
+and replace them with two gems<br>
+would you see?
+
+– Amal Dunqul, translated by [Shimaa Eid](https://polarabicpoetry.tumblr.com/post/91953926521/لا-تصالح-do-not-reconcile-by-amal-dunqul)
+{:.poet}
+
+## Ramadan Kareem ([Qahiri font](/fonts/qahiri/english))
+
+![Ramadan Kareem](/assets/images/artwork/qahiri-1.png)
+
+Ramadan Kareem 1441 AH.
+
+## This time will pass ([Rana Kufi font](/fonts/rana-kufi/english))
+
+![This time will pass](/assets/images/artwork/rana-kufi-2.png)
+
+## Guidance was born ([Raqq font](/fonts/raqq/english))
+
+![Guidance was born and all creation shone](/assets/images/artwork/raqq-1.png)
+
+<blockquote class="poem" lang="ar" dir="rtl" markdown="1">
+ولد الهدى فالكائنات ضياء
+
+وفم الزمان تبسم وثناء
+</blockquote>
+
+— Ahmed Shawqi
+{:.poet}
+
+## Happy Eid ([Rana Kufi font](/fonts/rana-kufi/english) and [Qahiri font](/fonts/qahiri/english))
+
+![Happy Eid](/assets/images/artwork/rana-kufi-qahiri-1.png)
+
+Happy Eid
+
+Eid al-Fitr, 1441 AH.
